@@ -30,6 +30,29 @@ Initially, all tests should fail with `NotImplementedError`s.
 To connect your implementation to the tests, complete the
 functions in [./tests/adapters.py](./tests/adapters.py).
 
+#### Windows (PowerShell)
+
+Use Python 3.12 or 3.13. From the repository root, run:
+
+```powershell
+uv run python -m pytest
+```
+
+To run only the BPE training tests, or list all tests without executing them:
+
+```powershell
+uv run python -m pytest tests/test_train_bpe.py -v
+uv run python -m pytest --collect-only -q
+```
+
+No Bash shell or manual virtual-environment activation is needed. Tokenizer
+fixtures are read as UTF-8 regardless of the Windows system locale. The two
+Linux-only memory-limit tests remain skipped on Windows because they use
+`resource.RLIMIT_AS`; their memory constraints still need to be checked on Linux.
+All other assertions and performance thresholds are unchanged. Failures from
+unimplemented adapters (`NotImplementedError`) are expected until you connect
+your own implementations.
+
 ### Download data
 Download the TinyStories data and a subsample of OpenWebText
 

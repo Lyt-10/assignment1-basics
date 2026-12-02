@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from pathlib import Path
+from cs336_basics.train_BPE import train_bpe
+from cs336_basics.tokenizer import Tokenizer
+
 import os
 from collections.abc import Iterable
 from typing import IO, Any, BinaryIO
@@ -559,7 +563,7 @@ def get_tokenizer(
     Returns:
         A BPE tokenizer that uses the provided vocab, merges, and special tokens.
     """
-    raise NotImplementedError
+    return Tokenizer(vocab, merges, special_tokens)
 
 
 def run_train_bpe(
@@ -589,4 +593,7 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
-    raise NotImplementedError
+
+    text = Path(input_path).read_text(encoding="utf-8", errors="ignore")
+    vocab, merges = train_bpe(text, vocab_size, special_tokens)
+    return vocab, merges
