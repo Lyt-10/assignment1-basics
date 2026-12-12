@@ -7,7 +7,6 @@ def save_checkpoint(model, optimizer, iteration: int, out) -> None:
             "model": model.state_dict(),
             "optimizer": optimizer.state_dict(),
             "iteration": iteration,
-            "config": getattr(model, "config", None),
         },
         out,          # 路径或文件对象都可以，torch.save 两者都支持
     )
